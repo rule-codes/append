@@ -64,14 +64,12 @@ extension `Append Tests` {
 
         @Test
         func `bounded append preserves its concrete failure type`() throws {
-            let append = Append<[Int], Int, [Int], CapacityError> {
-                (accumulated, next) throws(CapacityError) in
+            let append = Append<[Int], Int, [Int], CapacityError> { accumulated, next throws(CapacityError) in
                 guard accumulated.count < 2 else { throw .full }
                 return accumulated + [next]
             }
 
-            let operation: ([Int], Int) throws(CapacityError) -> [Int] = {
-                (accumulated, next) throws(CapacityError) in
+            let operation: ([Int], Int) throws(CapacityError) -> [Int] = { accumulated, next throws(CapacityError) in
                 try append(accumulated, next)
             }
 
