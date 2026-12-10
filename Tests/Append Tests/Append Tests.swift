@@ -1,4 +1,5 @@
 import Append
+import Append_Test_Support
 import Testing
 
 enum `Append Tests` {}
@@ -111,6 +112,32 @@ extension `Append Tests` {
             } catch {
                 #expect(error == .full)
             }
+        }
+
+        @Test
+        func `the tuple witness keeps each element in place and places next last`() {
+            let pair = Append<(Int, String), Bool, (Int, String, Bool), Never>.Laws.tuple((42, "answer"), true, ==)
+            let singleton = Append<Int, String, (Int, String), Never>.Laws.tuple(42, "answer", ==)
+            let empty = Append<Void, Int, Int, Never>.Laws.tuple((), 42, ==)
+
+            #expect(pair)
+            #expect(singleton)
+            #expect(empty)
+        }
+
+        @Test
+        func `the witness returns and throws what its closure returns and throws`() {
+            let bounded: ([Int], Int) throws(CapacityError) -> [Int] = { accumulated, next throws(CapacityError) in
+                guard accumulated.count < 2 else { throw .full }
+                return accumulated + [next]
+            }
+            let returns = Append<[Int], Int, [Int], CapacityError>.Laws.forwarding(bounded, [1], 2)
+            let throwing = Append<[Int], Int, [Int], CapacityError>.Laws.forwarding(bounded, [1, 2], 3)
+            let order = Append<String, String, String, Never>.Laws.forwarding({ $0 + $1 }, "hello", " world")
+
+            #expect(returns)
+            #expect(throwing)
+            #expect(order)
         }
 
         private struct Joined: ~Copyable, ~Escapable {

@@ -1,7 +1,29 @@
 # append
 
-Use this package when an algorithm needs to grow an accumulated value one element at a time without knowing how to: a parser or builder takes an `Append` witness and calls it with the value built so far and the next piece. Start from `Append`. Write the closure yourself to append into an array, a string, a noncopyable value, or a span-borrowing result that may fail. Use the argument-free tuple initializer when the accumulated value is a tuple that should widen by one element at each step.
+Use this package when an algorithm needs to grow an accumulated value one element at a time without knowing how to: a parser or builder takes an Append witness and calls it with the value built so far and the next piece.
+
+Class: atom.
+
+## Products
+
+- `Append` (library)
+- `Append Test Support` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Append
+
+- `Append` (struct)
 
 ## Laws
 
-- The tuple witness keeps every element of the accumulated tuple in its position and places `next` last.
+- `Append.Laws.forwarding(_:_:_:)`
+- `Append.Laws.tuple(_:_:_:)`
