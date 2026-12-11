@@ -7,7 +7,6 @@ where
     Output: ~Copyable & ~Escapable
 {
 
-    @frozen
     public enum Laws {}
 }
 
